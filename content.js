@@ -20,11 +20,12 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('禾木书屋阅读助手：已设置cbox背景色');
   }
   
-  // 查找id为"content"的元素并设置背景色
+  // 查找id为"content"的元素并设置背景色和字体大小
   const contentElement = document.getElementById('content');
   if (contentElement) {
     contentElement.style.setProperty('background-color', '#faf7ed', 'important');
-    console.log('禾木书屋阅读助手：已设置content背景色');
+    contentElement.style.fontSize = '22px';
+    console.log('禾木书屋阅读助手：已设置content背景色和字体大小');
   }
 });
 
@@ -49,11 +50,17 @@ const observer = new MutationObserver(function(mutations) {
     console.log('禾木书屋阅读助手：已重新设置cbox背景色');
   }
   
-  // 检查并设置content元素的背景色
+  // 检查并设置content元素的背景色和字体大小
   const contentElement = document.getElementById('content');
-  if (contentElement && contentElement.style.getPropertyValue('background-color') !== 'rgb(250, 247, 237)') {
-    contentElement.style.setProperty('background-color', '#faf7ed', 'important');
-    console.log('禾木书屋阅读助手：已重新设置content背景色');
+  if (contentElement) {
+    if (contentElement.style.getPropertyValue('background-color') !== 'rgb(250, 247, 237)') {
+      contentElement.style.setProperty('background-color', '#faf7ed', 'important');
+      console.log('禾木书屋阅读助手：已重新设置content背景色');
+    }
+    if (contentElement.style.fontSize !== '22px') {
+      contentElement.style.fontSize = '22px';
+      console.log('禾木书屋阅读助手：已重新设置content字体大小');
+    }
   }
 });
 
